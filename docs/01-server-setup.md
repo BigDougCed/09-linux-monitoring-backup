@@ -1,0 +1,44 @@
+# 1 – Server setup & hardening
+
+## Install
+Ubuntu Server 24.04 LTS on LNX01 (project 01): static IP `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10`, search domain `corp.nordlicht.internal`, **OpenSSH server** selected during setup, user `cedric`.
+
+## SSH key (from your Windows PC)
+```powershell
+ssh-keygen -t ed25519 -C "cedric@nordlicht-lab"
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh cedric@10.10.10.20 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+ssh cedric@10.10.10.20      # should log in without a password
+```
+
+## Hardening
+```bash
+git clone https://github.com/BigDougCed/09-linux-monitoring-backup.git
+cd 09-linux-monitoring-backup
+sudo ./scripts/harden-ubuntu.sh --admin-user cedric --dry-run   # preview
+sudo ./scripts/harden-ubuntu.sh --admin-user cedric
+```
+**Keep the current SSH session open** and test a new login in a second window before closing it.
+
+| Check | Command | Expected |
+|---|---|---|
+| Firewall | `sudo ufw status verbose` | Default deny incoming; 22, 3001, 8080 from 10.10.10.0/24 |
+| SSH | `sudo sshd -T \| grep -Ei 'permitroot\|passwordauth\|allowusers'` | `permitrootlogin no`, `passwordauthentication no`, `allowusers cedric` |
+| Root login | `ssh root@10.10.10.20` | Permission denied |
+| fail2ban | 6 wrong passwords from CL01, then `sudo fail2ban-client status sshd` | CL01's IP in *Banned IP list* |
+| Auto updates | `systemctl status unattended-upgrades`, `/var/log/unattended-upgrades/` | Active |
+
+## ⚠️ Gotcha: Docker bypasses UFW
+Docker writes its own iptables rules for published ports (`-p 3001:3001`). Those rules are evaluated **before** UFW's, so a port can be reachable even though UFW "denies" it. This is a common trap. Mitigations:
+1. Publish only on the internal IP: `"10.10.10.20:3001:3001"` (used in [compose.yaml](../docker/uptime-kuma/compose.yaml))
+2. Or filter in the `DOCKER-USER` iptables chain, which Docker leaves for admins
+3. Or put a reverse proxy in front and don't publish container ports at all
+
+Test from outside the allowed network: `Test-NetConnection 10.10.10.20 -Port 3001` from a host in another subnet.
+
+## Install Docker + Uptime Kuma
+Docker installation: see [project 06 › docs/01-setup.md](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/docs/01-setup.md).
+```bash
+sudo mkdir -p /opt/uptime-kuma && sudo cp docker/uptime-kuma/compose.yaml /opt/uptime-kuma/
+cd /opt/uptime-kuma && sudo docker compose up -d
+```
+Open `http://10.10.10.20:3001` and create the admin account.

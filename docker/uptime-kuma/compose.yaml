@@ -1,0 +1,14 @@
+# Uptime Kuma - self-hosted monitoring with web UI, status pages and notifications
+# Start:  cd /opt/uptime-kuma && docker compose up -d   ->  http://<LNX01>:3001
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      # Bound to the LAN IP of LNX01, not 0.0.0.0 (Docker bypasses UFW, see docs/01-server-setup.md)
+      - "10.10.10.20:3001:3001"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Europe/Berlin
