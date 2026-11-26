@@ -1,22 +1,23 @@
-# 09 – Linux Server, Monitoring & Backup
+<p align="center"><img src="assets/banner.svg" alt="Linux, Monitoring &amp; Backup" width="100%"></p>
 
-![CI](https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg)
+<p align="center"><a href="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Ubuntu_24.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu 24.04"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=flat-square&logo=uptimekuma&logoColor=black" alt="Uptime Kuma"> <img src="https://img.shields.io/badge/restic-3B5998?style=flat-square" alt="restic"></p>
 
-> 🇩🇪 **Kurzfassung:** Betrieb eines Ubuntu-Servers (LNX01) für die fiktive *NordLicht Handel GmbH*: **Härtung** per Skript (SSH nur mit Schlüssel, Firewall, fail2ban, automatische Sicherheitsupdates), **Monitoring** aller Lab-Dienste mit Uptime Kuma (DC, DNS, LDAP, Dateifreigaben, Ticketsystem, Internet, Microsoft 365) inkl. Alarmierung, und ein **Backup-Konzept nach der 3-2-1-Regel** mit restic (verschlüsselt, Aufbewahrung, Integritätsprüfung) sowie dokumentierten **Wiederherstellungstests**, auch für den Domänencontroller (Systemstatus-Sicherung, AD-Papierkorb).
+> [!NOTE]
+> **Kurzfassung (DE):** Betrieb eines Ubuntu-Servers (LNX01) für die fiktive *NordLicht Handel GmbH*: **Härtung** per Skript (SSH nur mit Schlüssel, Firewall, fail2ban, automatische Sicherheitsupdates), **Monitoring** aller Lab-Dienste mit Uptime Kuma (DC, DNS, LDAP, Dateifreigaben, Ticketsystem, Internet, Microsoft 365) inkl. Alarmierung, und ein **Backup-Konzept nach der 3-2-1-Regel** mit restic (verschlüsselt, Aufbewahrung, Integritätsprüfung) sowie dokumentierten **Wiederherstellungstests**, auch für den Domänencontroller (Systemstatus-Sicherung, AD-Papierkorb).
 
-## 🎯 Goals
+## Goals
 1. A Linux server that is secure by default and documented
 2. IT notices outages **before** users call the service desk
 3. Backups that are **tested**: every restore is timed and logged
 
-## 🖥️ Server
+## Server
 | Item | Value |
 |---|---|
 | Host | LNX01, Ubuntu Server 24.04 LTS, 10.10.10.20 ([project 01](https://github.com/BigDougCed/01-homelab-build)) |
 | Services | Docker, Uptime Kuma (3001), Zammad ([project 06](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad), 8080) |
 | Admin access | SSH key only, user `cedric`, sudo |
 
-## 🧩 What's in this repo
+## What's in this repo
 | Path | Purpose |
 |---|---|
 | [`scripts/harden-ubuntu.sh`](scripts/harden-ubuntu.sh) | Updates + unattended-upgrades, SSH hardening (no root, key-only once a key exists), UFW, fail2ban, sysctl; `--dry-run` supported |
@@ -26,7 +27,7 @@
 | [`systemd/`](systemd/) | Service + timer: backup every night at 02:30 |
 | [`config/backup.env.example`](config/backup.env.example) | Repository location and password file (template, no secrets) |
 
-## 📚 Guides
+## Guides
 | Guide | Topic |
 |---|---|
 | [docs/01-server-setup.md](docs/01-server-setup.md) | Install, SSH keys, hardening, the Docker/UFW gotcha |
@@ -34,7 +35,7 @@
 | [docs/03-backup-restore.md](docs/03-backup-restore.md) | 3-2-1 concept, restic, DC01 system state, AD Recycle Bin, restore test log |
 | [docs/04-linux-helpdesk-commands.md](docs/04-linux-helpdesk-commands.md) | Linux commands I use for troubleshooting |
 
-## 📊 Monitoring overview
+## Monitoring overview
 | Monitor | Type | Target | Interval | Why |
 |---|---|---|---|---|
 | DC01 reachable | Ping | 10.10.10.10 | 60 s | Basic availability |
@@ -46,7 +47,7 @@
 | Microsoft 365 | HTTP | `https://outlook.office.com` | 300 s | Cloud reachability |
 | Nightly backup | **Push** (heartbeat) | from `backup.sh` | 25 h | Alerts if the backup **didn't run** at all |
 
-## ✅ Proof
+## Lab evidence
 - [ ] `harden-ubuntu.sh` output + `ufw status verbose` → `screenshots/hardening.png`
 - [ ] `fail2ban-client status sshd` after a few failed logins → `screenshots/fail2ban.png`
 - [ ] Uptime Kuma dashboard, all green → `screenshots/kuma-dashboard.png`
@@ -54,8 +55,9 @@
 - [ ] `restic snapshots` → `screenshots/restic-snapshots.png`
 - [ ] Restore test log + AD Recycle Bin restore → `screenshots/restore-test.png`
 
-## 🧰 Skills shown
+## Skills shown
 Linux administration (Ubuntu, systemd, apt, SSH, UFW, fail2ban) · Bash scripting (ShellCheck clean) · Docker Compose · monitoring & alerting · backup strategy (3-2-1, retention, encryption) · restore testing · Windows Server Backup · AD Recycle Bin
 
 ---
-← [08 Network lab](https://github.com/BigDougCed/08-network-lab-packet-tracer) · [Portfolio](https://github.com/BigDougCed) · [10 Major incident capstone](https://github.com/BigDougCed/10-major-incident-capstone) →
+
+<p align="center"><sub><a href="https://github.com/BigDougCed/08-network-lab-packet-tracer">08 Network lab</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed">Portfolio</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed/10-major-incident-capstone">10 Major incident capstone</a></sub></p>
