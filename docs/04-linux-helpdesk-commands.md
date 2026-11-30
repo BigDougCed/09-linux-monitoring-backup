@@ -7,7 +7,7 @@
 | Which service failed? | `systemctl --failed`, `systemctl status <service>` |
 | What happened? (logs) | `journalctl -u <service> --since "1 hour ago"`, `journalctl -p err -b` |
 | Who logged in / failed logins? | `last -n 20`, `journalctl -u ssh --since today \| grep -i fail` |
-| IP / routes / DNS | `ip -br a`, `ip r`, `resolvectl status`, `dig dc01.corp.nordlicht.internal @10.10.10.10` |
+| IP / routes / DNS | `ip -br a`, `ip r`, `resolvectl status`, `dig nw-dc01.corp.northwind.internal @10.10.10.10` |
 | Which ports are listening? | `sudo ss -tulpn` |
 | Can I reach a port? | `nc -zv 10.10.10.10 389`, `curl -I http://10.10.10.20:8080` |
 | Firewall | `sudo ufw status numbered` |

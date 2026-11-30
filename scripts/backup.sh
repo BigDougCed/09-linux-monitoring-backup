@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
-# backup.sh - nightly encrypted backup of LNX01 with restic
+# backup.sh - nightly encrypted backup of NW-LNX01 with restic
 #
 #   What:   /etc, /home, Uptime Kuma data, Zammad backup volume
-#   Where:  restic repository from /etc/nordlicht-backup.env (second disk, NAS or S3)
+#   Where:  restic repository from /etc/northwind-backup.env (second disk, NAS or S3)
 #   Keep:   7 daily, 4 weekly, 6 monthly snapshots
 #   Check:  integrity check of 5 % of the data every Sunday
 #   Report: success/failure pushed to an Uptime Kuma "push" monitor (optional)
@@ -13,7 +13,7 @@
 # =============================================================================
 set -euo pipefail
 
-ENV_FILE="/etc/nordlicht-backup.env"
+ENV_FILE="/etc/northwind-backup.env"
 DRY_RUN=0
 [[ "${1:-}" == "--dry-run" ]] && DRY_RUN=1
 

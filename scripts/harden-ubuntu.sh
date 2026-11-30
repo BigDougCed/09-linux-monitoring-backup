@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# harden-ubuntu.sh - baseline hardening for LNX01 (Ubuntu Server 24.04 LTS)
+# harden-ubuntu.sh - baseline hardening for NW-LNX01 (Ubuntu Server 24.04 LTS)
 #
 #   - installs updates and enables automatic security updates
 #   - SSH: no root login, key-only login (only if the admin already has a key), fewer retries
@@ -69,7 +69,7 @@ fi
 
 log "Writing SSH hardening drop-in"
 if [[ $DRY_RUN -eq 0 ]]; then
-  cat > /etc/ssh/sshd_config.d/10-nordlicht-hardening.conf <<EOF
+  cat > /etc/ssh/sshd_config.d/10-northwind-hardening.conf <<EOF
 # Managed by harden-ubuntu.sh
 PermitRootLogin no
 PasswordAuthentication ${PASSWORD_AUTH}
@@ -116,7 +116,7 @@ fi
 # --- 5. Kernel network settings ----------------------------------------------------
 log "Applying sysctl hardening"
 if [[ $DRY_RUN -eq 0 ]]; then
-  cat > /etc/sysctl.d/90-nordlicht-hardening.conf <<'EOF'
+  cat > /etc/sysctl.d/90-northwind-hardening.conf <<'EOF'
 net.ipv4.conf.all.accept_redirects = 0
 net.ipv4.conf.default.accept_redirects = 0
 net.ipv4.conf.all.send_redirects = 0

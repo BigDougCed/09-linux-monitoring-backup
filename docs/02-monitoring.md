@@ -14,7 +14,7 @@ Create them under *Add New Monitor* (see the table in the [README](../README.md#
 
 ### Backup heartbeat (push monitor)
 1. *Add New Monitor* → type **Push**, heartbeat interval **90000 s** (25 h)
-2. Copy the push URL into `KUMA_PUSH_URL` in `/etc/nordlicht-backup.env`
+2. Copy the push URL into `KUMA_PUSH_URL` in `/etc/northwind-backup.env`
 3. `backup.sh` calls it with `status=up` on success and `status=down` on failure
 4. If the backup doesn't run at all (timer broken, server off), no push arrives → alert after 25 h
 
@@ -27,9 +27,9 @@ This catches the most dangerous backup failure: the one nobody notices.
 | E-mail (SMTP) to `it-alerts@` | All monitors |
 | Microsoft Teams (Workflows webhook) | Channel *IT-Betrieb*, core services only |
 
-Test: shut down DC01 → within ~3 minutes alerts for *DC01 reachable*, *AD DNS*, *LDAP*, *File shares*. That's what tells you it's the server, not four separate problems.
+Test: shut down NW-DC01 → within ~3 minutes alerts for *NW-DC01 reachable*, *AD DNS*, *LDAP*, *File shares*. That's what tells you it's the server, not four separate problems.
 
 ## Status page
-*Status Pages › New*: `status.nordlicht.internal` with groups *Arbeitsplatz & Anmeldung*, *E-Mail & Teams*, *Service Desk*. Linked from the intranet so users can check before calling. During a major incident ([project 10](https://github.com/BigDougCed/10-major-incident-capstone)) an **incident banner** is posted there.
+*Status Pages › New*: `status.northwind.internal` with groups *Arbeitsplatz & Anmeldung*, *E-Mail & Teams*, *Service Desk*. Linked from the intranet so users can check before calling. During a major incident ([project 10](https://github.com/BigDougCed/10-major-incident-capstone)) an **incident banner** is posted there.
 
 📸 `screenshots/kuma-dashboard.png`, `screenshots/kuma-alert.png`, `screenshots/status-page.png`

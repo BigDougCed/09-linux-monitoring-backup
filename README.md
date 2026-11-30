@@ -3,7 +3,7 @@
 <p align="center"><a href="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Ubuntu_24.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu 24.04"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=flat-square&logo=uptimekuma&logoColor=black" alt="Uptime Kuma"> <img src="https://img.shields.io/badge/restic-3B5998?style=flat-square" alt="restic"></p>
 
 > [!NOTE]
-> **Kurzfassung (DE):** Betrieb eines Ubuntu-Servers (LNX01) für die fiktive *NordLicht Handel GmbH*: **Härtung** per Skript (SSH nur mit Schlüssel, Firewall, fail2ban, automatische Sicherheitsupdates), **Monitoring** aller Lab-Dienste mit Uptime Kuma (DC, DNS, LDAP, Dateifreigaben, Ticketsystem, Internet, Microsoft 365) inkl. Alarmierung, und ein **Backup-Konzept nach der 3-2-1-Regel** mit restic (verschlüsselt, Aufbewahrung, Integritätsprüfung) sowie dokumentierten **Wiederherstellungstests**, auch für den Domänencontroller (Systemstatus-Sicherung, AD-Papierkorb).
+> **Kurzfassung (DE):** Betrieb eines Ubuntu-Servers (NW-LNX01) für die fiktive *Northwind Handel GmbH*: **Härtung** per Skript (SSH nur mit Schlüssel, Firewall, fail2ban, automatische Sicherheitsupdates), **Monitoring** aller Lab-Dienste mit Uptime Kuma (DC, DNS, LDAP, Dateifreigaben, Ticketsystem, Internet, Microsoft 365) inkl. Alarmierung, und ein **Backup-Konzept nach der 3-2-1-Regel** mit restic (verschlüsselt, Aufbewahrung, Integritätsprüfung) sowie dokumentierten **Wiederherstellungstests**, auch für den Domänencontroller (Systemstatus-Sicherung, AD-Papierkorb).
 
 ## Goals
 1. A Linux server that is secure by default and documented
@@ -13,7 +13,7 @@
 ## Server
 | Item | Value |
 |---|---|
-| Host | LNX01, Ubuntu Server 24.04 LTS, 10.10.10.20 ([project 01](https://github.com/BigDougCed/01-homelab-build)) |
+| Host | NW-LNX01, Ubuntu Server 24.04 LTS, 10.10.10.20 ([project 01](https://github.com/BigDougCed/01-homelab-build)) |
 | Services | Docker, Uptime Kuma (3001), Zammad ([project 06](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad), 8080) |
 | Admin access | SSH key only, user `cedric`, sudo |
 
@@ -32,14 +32,14 @@
 |---|---|
 | [docs/01-server-setup.md](docs/01-server-setup.md) | Install, SSH keys, hardening, the Docker/UFW gotcha |
 | [docs/02-monitoring.md](docs/02-monitoring.md) | Uptime Kuma monitors, alerting, status page |
-| [docs/03-backup-restore.md](docs/03-backup-restore.md) | 3-2-1 concept, restic, DC01 system state, AD Recycle Bin, restore test log |
+| [docs/03-backup-restore.md](docs/03-backup-restore.md) | 3-2-1 concept, restic, NW-DC01 system state, AD Recycle Bin, restore test log |
 | [docs/04-linux-helpdesk-commands.md](docs/04-linux-helpdesk-commands.md) | Linux commands I use for troubleshooting |
 
 ## Monitoring overview
 | Monitor | Type | Target | Interval | Why |
 |---|---|---|---|---|
-| DC01 reachable | Ping | 10.10.10.10 | 60 s | Basic availability |
-| AD DNS | DNS | `dc01.corp.nordlicht.internal` @10.10.10.10 | 60 s | No DNS = no logon, no shares |
+| NW-DC01 reachable | Ping | 10.10.10.10 | 60 s | Basic availability |
+| AD DNS | DNS | `nw-dc01.corp.northwind.internal` @10.10.10.10 | 60 s | No DNS = no logon, no shares |
 | LDAP | TCP port | 10.10.10.10:389 | 60 s | Domain logons |
 | File shares | TCP port | 10.10.10.10:445 | 120 s | S:, A:, W:, P: drives |
 | Zammad | HTTP(s) keyword | `http://10.10.10.20:8080` contains "Zammad" | 60 s | Service desk itself |
@@ -51,7 +51,7 @@
 - [ ] `harden-ubuntu.sh` output + `ufw status verbose` → `screenshots/hardening.png`
 - [ ] `fail2ban-client status sshd` after a few failed logins → `screenshots/fail2ban.png`
 - [ ] Uptime Kuma dashboard, all green → `screenshots/kuma-dashboard.png`
-- [ ] Alert received when DC01 is shut down (e-mail / Teams) → `screenshots/kuma-alert.png`
+- [ ] Alert received when NW-DC01 is shut down (e-mail / Teams) → `screenshots/kuma-alert.png`
 - [ ] `restic snapshots` → `screenshots/restic-snapshots.png`
 - [ ] Restore test log + AD Recycle Bin restore → `screenshots/restore-test.png`
 

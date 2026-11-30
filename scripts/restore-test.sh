@@ -11,7 +11,7 @@
 # =============================================================================
 set -euo pipefail
 
-ENV_FILE="/etc/nordlicht-backup.env"
+ENV_FILE="/etc/northwind-backup.env"
 [[ $EUID -eq 0 ]] || { echo "Run as root." >&2; exit 1; }
 # shellcheck source=/dev/null
 source "$ENV_FILE"
@@ -21,7 +21,7 @@ FILES=("$@")
 [[ ${#FILES[@]} -gt 0 ]] || FILES=(/etc/hostname /etc/ssh/sshd_config /etc/fstab)
 
 TARGET="/tmp/restore-test-$(date +%Y%m%d-%H%M%S)"
-REPORT="/var/log/nordlicht-restore-test.log"
+REPORT="/var/log/northwind-restore-test.log"
 mkdir -p "$TARGET"
 
 SNAP=$(restic snapshots --latest 1 --json | python3 -c 'import json,sys; print(json.load(sys.stdin)[-1]["short_id"])')

@@ -1,11 +1,11 @@
 # 1 – Server setup & hardening
 
 ## Install
-Ubuntu Server 24.04 LTS on LNX01 (project 01): static IP `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10`, search domain `corp.nordlicht.internal`, **OpenSSH server** selected during setup, user `cedric`.
+Ubuntu Server 24.04 LTS on NW-LNX01 (project 01): static IP `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10`, search domain `corp.northwind.internal`, **OpenSSH server** selected during setup, user `cedric`.
 
 ## SSH key (from your Windows PC)
 ```powershell
-ssh-keygen -t ed25519 -C "cedric@nordlicht-lab"
+ssh-keygen -t ed25519 -C "cedric@northwind-lab"
 type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh cedric@10.10.10.20 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ssh cedric@10.10.10.20      # should log in without a password
 ```
@@ -24,7 +24,7 @@ sudo ./scripts/harden-ubuntu.sh --admin-user cedric
 | Firewall | `sudo ufw status verbose` | Default deny incoming; 22, 3001, 8080 from 10.10.10.0/24 |
 | SSH | `sudo sshd -T \| grep -Ei 'permitroot\|passwordauth\|allowusers'` | `permitrootlogin no`, `passwordauthentication no`, `allowusers cedric` |
 | Root login | `ssh root@10.10.10.20` | Permission denied |
-| fail2ban | 6 wrong passwords from CL01, then `sudo fail2ban-client status sshd` | CL01's IP in *Banned IP list* |
+| fail2ban | 6 wrong passwords from NW-WS-001, then `sudo fail2ban-client status sshd` | NW-WS-001's IP in *Banned IP list* |
 | Auto updates | `systemctl status unattended-upgrades`, `/var/log/unattended-upgrades/` | Active |
 
 ## ⚠️ Gotcha: Docker bypasses UFW
