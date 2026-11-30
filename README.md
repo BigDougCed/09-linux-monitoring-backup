@@ -2,6 +2,10 @@
 
 <p align="center"><a href="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Ubuntu_24.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu 24.04"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=flat-square&logo=uptimekuma&logoColor=black" alt="Uptime Kuma"> <img src="https://img.shields.io/badge/restic-3B5998?style=flat-square" alt="restic"></p>
 
+> [!IMPORTANT]
+> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
+> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
+
 > [!NOTE]
 > **Kurzfassung (DE):** Betrieb eines Ubuntu-Servers (NW-LNX01) für die fiktive *Northwind Handel GmbH*: **Härtung** per Skript (SSH nur mit Schlüssel, Firewall, fail2ban, automatische Sicherheitsupdates), **Monitoring** aller Lab-Dienste mit Uptime Kuma (DC, DNS, LDAP, Dateifreigaben, Ticketsystem, Internet, Microsoft 365) inkl. Alarmierung, und ein **Backup-Konzept nach der 3-2-1-Regel** mit restic (verschlüsselt, Aufbewahrung, Integritätsprüfung) sowie dokumentierten **Wiederherstellungstests**, auch für den Domänencontroller (Systemstatus-Sicherung, AD-Papierkorb).
 
