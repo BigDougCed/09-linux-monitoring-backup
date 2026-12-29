@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="Linux, Monitoring &amp; Backup" width="100%"></p>
 
-<p align="center"><a href="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Ubuntu_24.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu 24.04"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=flat-square&logo=uptimekuma&logoColor=black" alt="Uptime Kuma"> <img src="https://img.shields.io/badge/restic-3B5998?style=flat-square" alt="restic"></p>
+<p align="center"><a href="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Ubuntu_26.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu 26.04"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=flat-square&logo=uptimekuma&logoColor=black" alt="Uptime Kuma"> <img src="https://img.shields.io/badge/restic-3B5998?style=flat-square" alt="restic"></p>
 
 > [!IMPORTANT]
 > **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
@@ -17,7 +17,7 @@
 ## Server
 | Item | Value |
 |---|---|
-| Host | NW-LNX01, Ubuntu Server 24.04 LTS, 10.10.10.20 ([project 01](https://github.com/BigDougCed/01-homelab-build)) |
+| Host | NW-LNX01, Ubuntu Server 26.04 LTS, 10.10.10.20 ([project 01](https://github.com/BigDougCed/01-homelab-build)) |
 | Services | Docker, Uptime Kuma (3001), Zammad ([project 06](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad), 8080) |
 | Admin access | SSH key only, user `cedric`, sudo |
 
@@ -52,6 +52,7 @@
 | Nightly backup | **Push** (heartbeat) | from `backup.sh` | 25 h | Alerts if the backup **didn't run** at all |
 
 ## Lab evidence
+- [x] NW-LNX01 installed: Ubuntu Server **26.04.1 LTS** (current LTS, 5 years of support; not the 9-month interim release 26.10), static `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10` with search domain `corp.northwind.internal`, DC reachable → [screenshot](screenshots/ubuntu-network.png)
 - [ ] `harden-ubuntu.sh` output + `ufw status verbose` → `screenshots/hardening.png`
 - [ ] `fail2ban-client status sshd` after a few failed logins → `screenshots/fail2ban.png`
 - [ ] Uptime Kuma dashboard, all green → `screenshots/kuma-dashboard.png`

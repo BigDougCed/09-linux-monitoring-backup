@@ -1,7 +1,9 @@
 # 1 – Server setup & hardening
 
 ## Install
-Ubuntu Server 24.04 LTS on NW-LNX01 (project 01): static IP `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10`, search domain `corp.northwind.internal`, **OpenSSH server** selected during setup, user `cedric`.
+Ubuntu Server 26.04 LTS on NW-LNX01 (project 01): static IP `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10`, search domain `corp.northwind.internal`, **OpenSSH server** selected during setup, user `cedric`.
+
+**Hyper-V (lab):** Gen 2, 2 vCPU, 2 GB fixed RAM, 30 GB, switch *Northwind-LAN*. Secure Boot template must be **`MicrosoftUEFICertificateAuthority`**: with the default *Microsoft Windows* template, Ubuntu doesn't boot. After setup, eject the ISO and set the disk as first boot device.
 
 ## SSH key (from your Windows PC)
 ```powershell
