@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# harden-ubuntu.sh - baseline hardening for NW-LNX01 (Ubuntu Server 24.04 LTS)
+# harden-ubuntu.sh - baseline hardening for NW-LNX01 (Ubuntu Server 24.04 / 26.04 LTS)
 #
 #   - installs updates and enables automatic security updates
 #   - SSH: no root login, key-only login (only if the admin already has a key), fewer retries
