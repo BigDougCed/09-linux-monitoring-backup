@@ -44,3 +44,7 @@ sudo mkdir -p /opt/uptime-kuma && sudo cp docker/uptime-kuma/compose.yaml /opt/u
 cd /opt/uptime-kuma && sudo docker compose up -d
 ```
 Open `http://10.10.10.20:3001` and create the admin account.
+
+## Lab notes (2026-12-29)
+- fail2ban test from NW-WS-001, never from the admin PC (a ban would lock the admin out for an hour): `1..6 | % { ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 root@10.10.10.20 exit }`. The first try with only `BatchMode=yes` failed with *Host key verification failed* before any login attempt, so fail2ban counted nothing.
+- Log timestamps are UTC by default: `sudo timedatectl set-timezone Europe/Berlin` makes them match the Windows machines and the ticket times.

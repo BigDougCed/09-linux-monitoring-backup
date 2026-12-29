@@ -54,7 +54,7 @@
 ## Lab evidence
 - [x] NW-LNX01 installed: Ubuntu Server **26.04.1 LTS** (current LTS, 5 years of support; not the 9-month interim release 26.10), static `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10` with search domain `corp.northwind.internal`, DC reachable → [screenshot](screenshots/ubuntu-network.png)
 - [x] `harden-ubuntu.sh` (dry run first, then real): UFW default deny incoming, only 22/3001/8080 from `10.10.10.0/24`; SSH `permitrootlogin no`, `passwordauthentication no` (key-only, ed25519 key with passphrase), `allowusers cedric`; unattended-upgrades and fail2ban active. Second SSH session tested before closing the first → [screenshot](screenshots/hardening.png)
-- [ ] `fail2ban-client status sshd` after a few failed logins → `screenshots/fail2ban.png`
+- [x] fail2ban: 5 root login attempts from NW-WS-001 (`not allowed because not listed in AllowUsers`) → **10.10.10.100 banned**, then unbanned with `fail2ban-client set sshd unbanip` → [screenshot](screenshots/fail2ban.png)
 - [ ] Uptime Kuma dashboard, all green → `screenshots/kuma-dashboard.png`
 - [ ] Alert received when NW-DC01 is shut down (e-mail / Teams) → `screenshots/kuma-alert.png`
 - [ ] `restic snapshots` → `screenshots/restic-snapshots.png`
