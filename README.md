@@ -46,16 +46,15 @@
 | AD DNS | DNS | `nw-dc01.corp.northwind.internal` @10.10.10.10 | 60 s | No DNS = no logon, no shares |
 | LDAP | TCP port | 10.10.10.10:389 | 60 s | Domain logons |
 | File shares | TCP port | 10.10.10.10:445 | 120 s | S:, A:, W:, P: drives |
-| Zammad | HTTP(s) keyword | `http://10.10.10.20:8080` contains "Zammad" | 60 s | Service desk itself |
 | Internet | Ping | 1.1.1.1 | 60 s | Separates "our problem" from "ISP problem" |
-| Microsoft 365 | HTTP | `https://outlook.office.com` | 300 s | Cloud reachability |
+| Microsoft 365 | HTTP | `https://outlook.office.com`, max. redirects 0, accepted 200-299 + **300-399** | 300 s | Cloud reachability |
 | Nightly backup | **Push** (heartbeat) | from `backup.sh` | 25 h | Alerts if the backup **didn't run** at all |
 
 ## Lab evidence
 - [x] NW-LNX01 installed: Ubuntu Server **26.04.1 LTS** (current LTS, 5 years of support; not the 9-month interim release 26.10), static `10.10.10.20/24`, gateway `10.10.10.1`, DNS `10.10.10.10` with search domain `corp.northwind.internal`, DC reachable → [screenshot](screenshots/ubuntu-network.png)
 - [x] `harden-ubuntu.sh` (dry run first, then real): UFW default deny incoming, only 22/3001/8080 from `10.10.10.0/24`; SSH `permitrootlogin no`, `passwordauthentication no` (key-only, ed25519 key with passphrase), `allowusers cedric`; unattended-upgrades and fail2ban active. Second SSH session tested before closing the first → [screenshot](screenshots/hardening.png)
 - [x] fail2ban: 5 root login attempts from NW-WS-001 (`not allowed because not listed in AllowUsers`) → **10.10.10.100 banned**, then unbanned with `fail2ban-client set sshd unbanip` → [screenshot](screenshots/fail2ban.png)
-- [ ] Uptime Kuma dashboard, all green → `screenshots/kuma-dashboard.png`
+- [x] Uptime Kuma (Docker, bound to `10.10.10.20:3001`) with 6 monitors, all green: DC ping, AD DNS, LDAP 389, SMB 445, internet, Microsoft 365 → [screenshot](screenshots/kuma-dashboard.png)
 - [ ] Alert received when NW-DC01 is shut down (e-mail / Teams) → `screenshots/kuma-alert.png`
 - [ ] `restic snapshots` → `screenshots/restic-snapshots.png`
 - [ ] Restore test log + AD Recycle Bin restore → `screenshots/restore-test.png`
