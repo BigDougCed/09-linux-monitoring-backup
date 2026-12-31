@@ -55,7 +55,7 @@
 - [x] `harden-ubuntu.sh` (dry run first, then real): UFW default deny incoming, only 22/3001/8080 from `10.10.10.0/24`; SSH `permitrootlogin no`, `passwordauthentication no` (key-only, ed25519 key with passphrase), `allowusers cedric`; unattended-upgrades and fail2ban active. Second SSH session tested before closing the first → [screenshot](screenshots/hardening.png)
 - [x] fail2ban: 5 root login attempts from NW-WS-001 (`not allowed because not listed in AllowUsers`) → **10.10.10.100 banned**, then unbanned with `fail2ban-client set sshd unbanip` → [screenshot](screenshots/fail2ban.png)
 - [x] Uptime Kuma (Docker, bound to `10.10.10.20:3001`) with 6 monitors, all green: DC ping, AD DNS, LDAP 389, SMB 445, internet, Microsoft 365 → [screenshot](screenshots/kuma-dashboard.png)
-- [ ] Alert received when NW-DC01 is shut down (e-mail / Teams) → `screenshots/kuma-alert.png`
+- [x] Outage test: NW-DC01 shut down → DC, DNS, LDAP, SMB **and Microsoft 365** red, internet green; push alerts via **ntfy** on the phone within ~1 min (`EHOSTUNREACH`, `queryA ETIMEOUT`) → [dashboard](screenshots/kuma-alert.png) · [phone](screenshots/kuma-alert-phone.png) (topic name removed). Finding: M365 went red only because the server's **only DNS server is the DC** → [details](docs/02-monitoring.md#outage-test-2026-12-31)
 - [ ] `restic snapshots` → `screenshots/restic-snapshots.png`
 - [ ] Restore test log + AD Recycle Bin restore → `screenshots/restore-test.png`
 
