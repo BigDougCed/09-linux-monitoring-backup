@@ -59,3 +59,9 @@ Get-ADObject -Filter 'samAccountName -eq "anna.schmidt"' -IncludeDeletedObjects 
 | _yyyy-mm-dd_ | Whole NW-DC01 VM lost | New VM, Windows Server Backup bare-metal / system-state restore in DSRM | ☐ OK | _h_ (target RTO 4 h) |
 
 Fill in this table with your own results. It's one of the most convincing things to show in an interview.
+
+## Lab notes (2026-12-31 / 2027-01-01)
+- **Second disk** hot-added in Hyper-V (`New-VHD` + `Add-VMHardDiskDrive`, VM running), formatted `mkfs.ext4 -L nwbackup /dev/sdb`, mounted by **label** with `nofail` (the server still boots if the disk is missing).
+- **fstab typo:** `defaults, nofail` (with a space). In fstab, whitespace separates the columns, so `mount -a` reported *parse error at line 13 -- ignored*, and `/mnt/backup` silently stayed a plain folder on the **system disk** (`df -h /mnt/backup` showed `/dev/sda2`). A backup there would break the 3-2-1 rule without any error message. Fix: `sed -i 's/, nofail/,nofail/' /etc/fstab`, `systemctl daemon-reload`, `mount -a`. Lesson: always check with `df -h <path>` **where** a path really lives.
+- **"Frozen" terminal:** the session did not react to typing. Causes checked: an invisible `sudo` password prompt, a paused terminal (Ctrl+S, resume with **Ctrl+Q**), and Hyper-V's *saved state*: Windows shutdown saved the VM, so the same frozen session came back after the laptop restart. `Restart-VM NW-LNX01 -Force` and a fresh SSH session solved it.
+- The repository password was created with `openssl rand -base64 32 -out /root/.restic-pass` (mode 600, root only). Without it the backups can't be restored: in production it's stored in the password manager / vault.

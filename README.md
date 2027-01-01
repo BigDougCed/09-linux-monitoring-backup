@@ -56,7 +56,7 @@
 - [x] fail2ban: 5 root login attempts from NW-WS-001 (`not allowed because not listed in AllowUsers`) → **10.10.10.100 banned**, then unbanned with `fail2ban-client set sshd unbanip` → [screenshot](screenshots/fail2ban.png)
 - [x] Uptime Kuma (Docker, bound to `10.10.10.20:3001`) with 6 monitors, all green: DC ping, AD DNS, LDAP 389, SMB 445, internet, Microsoft 365 → [screenshot](screenshots/kuma-dashboard.png)
 - [x] Outage test: NW-DC01 shut down → DC, DNS, LDAP, SMB **and Microsoft 365** red, internet green; push alerts via **ntfy** on the phone within ~1 min (`EHOSTUNREACH`, `queryA ETIMEOUT`) → [dashboard](screenshots/kuma-alert.png) · [phone](screenshots/kuma-alert-phone.png) (topic name removed). Finding: M365 went red only because the server's **only DNS server is the DC** → [details](docs/02-monitoring.md#outage-test-2026-12-31)
-- [ ] `restic snapshots` → `screenshots/restic-snapshots.png`
+- [x] First restic backup to a **separate virtual disk** (`/dev/sdb` → `/mnt/backup`, ext4 label `nwbackup`): 1,127 files, 4.3 MiB deduplicated/compressed to 1.4 MiB, Uptime Kuma stopped and restarted for a consistent SQLite copy, retention 7/4/6 applied → [screenshot](screenshots/restic-snapshots.png)
 - [ ] Restore test log + AD Recycle Bin restore → `screenshots/restore-test.png`
 
 ## Skills shown
