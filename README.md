@@ -57,7 +57,8 @@
 - [x] Uptime Kuma (Docker, bound to `10.10.10.20:3001`) with 6 monitors, all green: DC ping, AD DNS, LDAP 389, SMB 445, internet, Microsoft 365 → [screenshot](screenshots/kuma-dashboard.png)
 - [x] Outage test: NW-DC01 shut down → DC, DNS, LDAP, SMB **and Microsoft 365** red, internet green; push alerts via **ntfy** on the phone within ~1 min (`EHOSTUNREACH`, `queryA ETIMEOUT`) → [dashboard](screenshots/kuma-alert.png) · [phone](screenshots/kuma-alert-phone.png) (topic name removed). Finding: M365 went red only because the server's **only DNS server is the DC** → [details](docs/02-monitoring.md#outage-test-2026-12-31)
 - [x] First restic backup to a **separate virtual disk** (`/dev/sdb` → `/mnt/backup`, ext4 label `nwbackup`): 1,127 files, 4.3 MiB deduplicated/compressed to 1.4 MiB, Uptime Kuma stopped and restarted for a consistent SQLite copy, retention 7/4/6 applied → [screenshot](screenshots/restic-snapshots.png)
-- [ ] Restore test log + AD Recycle Bin restore → `screenshots/restore-test.png`
+- [x] Restore test: 3 files restored from the latest snapshot and compared byte by byte, `ok=3 diff=0 duration=1s`, logged to `/var/log/northwind-restore-test.log`; nightly systemd timer active (next run 02:39, randomized delay, `Persistent=true`) → [screenshot](screenshots/restore-test.png)
+- [ ] AD Recycle Bin: delete and restore a test user on NW-DC01 → `screenshots/ad-recycle-bin.png`
 
 ## Skills shown
 Linux administration (Ubuntu, systemd, apt, SSH, UFW, fail2ban) · Bash scripting (ShellCheck clean) · Docker Compose · monitoring & alerting · backup strategy (3-2-1, retention, encryption) · restore testing · Windows Server Backup · AD Recycle Bin
