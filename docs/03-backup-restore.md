@@ -54,7 +54,8 @@ Get-ADObject -Filter 'samAccountName -eq "anna.schmidt"' -IncludeDeletedObjects 
 |---|---|---|---|---|
 | _yyyy-mm-dd_ | 3 config files NW-LNX01 | `restore-test.sh` | ☐ OK | _s_ |
 | _yyyy-mm-dd_ | Complete Uptime Kuma data | restic restore to `/tmp`, start a second container on port 3002 with it | ☐ OK | _min_ |
-| _yyyy-mm-dd_ | Deleted AD user `anna.schmidt` | AD Recycle Bin | ☐ OK, groups restored | _min_ |
+| 2027-01-01 | NW-LNX01: `/etc/hostname`, `sshd_config`, `fstab` | restic | ☑ OK (3/3 identical) | 1 s |
+| 2027-01-02 | Deleted AD test user `test.papierkorb` (member of GG_Sales) | AD Recycle Bin | ☑ OK, group restored | 0.2 s |
 | _yyyy-mm-dd_ | Deleted file on `\\NW-DC01\Sales` | *Previous Versions* (shadow copy) | ☐ OK | _min_ |
 | _yyyy-mm-dd_ | Whole NW-DC01 VM lost | New VM, Windows Server Backup bare-metal / system-state restore in DSRM | ☐ OK | _h_ (target RTO 4 h) |
 

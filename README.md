@@ -2,9 +2,9 @@
 
 <p align="center"><a href="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/09-linux-monitoring-backup/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Ubuntu_26.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu 26.04"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=flat-square&logo=uptimekuma&logoColor=black" alt="Uptime Kuma"> <img src="https://img.shields.io/badge/restic-3B5998?style=flat-square" alt="restic"></p>
 
-> [!IMPORTANT]
-> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
-> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
+> [!NOTE]
+> **Status: built and tested in my lab (December 2026 – January 2027).** Ubuntu Server 26.04 LTS, hardening, Uptime Kuma with ntfy alerts, restic backups to a separate disk with a nightly timer, restore test and AD Recycle Bin: all results with screenshots below.
+> *DE: Im Lab aufgebaut und getestet – alle Ergebnisse mit Screenshots.*
 
 > [!NOTE]
 > **Kurzfassung (DE):** Betrieb eines Ubuntu-Servers (NW-LNX01) für die fiktive *Northwind Handel GmbH*: **Härtung** per Skript (SSH nur mit Schlüssel, Firewall, fail2ban, automatische Sicherheitsupdates), **Monitoring** aller Lab-Dienste mit Uptime Kuma (DC, DNS, LDAP, Dateifreigaben, Ticketsystem, Internet, Microsoft 365) inkl. Alarmierung, und ein **Backup-Konzept nach der 3-2-1-Regel** mit restic (verschlüsselt, Aufbewahrung, Integritätsprüfung) sowie dokumentierten **Wiederherstellungstests**, auch für den Domänencontroller (Systemstatus-Sicherung, AD-Papierkorb).
@@ -58,7 +58,7 @@
 - [x] Outage test: NW-DC01 shut down → DC, DNS, LDAP, SMB **and Microsoft 365** red, internet green; push alerts via **ntfy** on the phone within ~1 min (`EHOSTUNREACH`, `queryA ETIMEOUT`) → [dashboard](screenshots/kuma-alert.png) · [phone](screenshots/kuma-alert-phone.png) (topic name removed). Finding: M365 went red only because the server's **only DNS server is the DC** → [details](docs/02-monitoring.md#outage-test-2026-12-31)
 - [x] First restic backup to a **separate virtual disk** (`/dev/sdb` → `/mnt/backup`, ext4 label `nwbackup`): 1,127 files, 4.3 MiB deduplicated/compressed to 1.4 MiB, Uptime Kuma stopped and restarted for a consistent SQLite copy, retention 7/4/6 applied → [screenshot](screenshots/restic-snapshots.png)
 - [x] Restore test: 3 files restored from the latest snapshot and compared byte by byte, `ok=3 diff=0 duration=1s`, logged to `/var/log/northwind-restore-test.log`; nightly systemd timer active (next run 02:39, randomized delay, `Persistent=true`) → [screenshot](screenshots/restore-test.png)
-- [ ] AD Recycle Bin: delete and restore a test user on NW-DC01 → `screenshots/ad-recycle-bin.png`
+- [x] AD Recycle Bin enabled on NW-DC01; test user in `GG_Sales` deleted (`Deleted: True`) and restored with `Restore-ADObject` in **0.2 s**, **group membership kept** → [screenshot](screenshots/ad-recycle-bin.png)
 
 ## Skills shown
 Linux administration (Ubuntu, systemd, apt, SSH, UFW, fail2ban) · Bash scripting (ShellCheck clean) · Docker Compose · monitoring & alerting · backup strategy (3-2-1, retention, encryption) · restore testing · Windows Server Backup · AD Recycle Bin
